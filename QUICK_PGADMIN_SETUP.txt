@@ -1,0 +1,102 @@
+═══════════════════════════════════════════════════════════════
+  QUICK pgAdmin SETUP GUIDE - Docker PostgreSQL
+═══════════════════════════════════════════════════════════════
+
+✅ VERIFIED WORKING:
+   • Container running and healthy
+   • Port 5433 accessible
+   • All 4 databases exist
+   • Password: 1234
+
+═══════════════════════════════════════════════════════════════
+  STEP-BY-STEP INSTRUCTIONS
+═══════════════════════════════════════════════════════════════
+
+STEP 1: Open pgAdmin
+───────────────────────────────────────────────────────────────
+• Launch pgAdmin 4
+• Enter your pgAdmin master password (if prompted)
+
+STEP 2: Right-Click "Servers"
+───────────────────────────────────────────────────────────────
+• In LEFT PANEL, find "Servers" folder
+• RIGHT-CLICK on "Servers"
+• Select: Create → Server...
+
+STEP 3: Fill General Tab
+───────────────────────────────────────────────────────────────
+General Tab:
+  Name: Docker PostgreSQL
+  ☑ Save password? (CHECK THIS!)
+
+STEP 4: Fill Connection Tab
+───────────────────────────────────────────────────────────────
+Connection Tab:
+  Host name/address: localhost
+  Port: 5433              ⚠️ NOT 5432!
+  Maintenance database: postgres
+  Username: postgres
+  Password: 1234
+  ☑ Save password? (CHECK THIS!)
+
+STEP 5: SSL Tab
+───────────────────────────────────────────────────────────────
+SSL Tab:
+  SSL mode: Prefer  (or "Disable")
+
+STEP 6: Click "Save"
+───────────────────────────────────────────────────────────────
+• Click "Save" button
+• Wait for connection...
+
+═══════════════════════════════════════════════════════════════
+  WHAT YOU SHOULD SEE AFTER CONNECTION
+═══════════════════════════════════════════════════════════════
+
+✅ SUCCESS:
+   • Server "Docker PostgreSQL" appears with green checkmark ✓
+   • Expand "Databases" to see:
+     • postgres (default)
+     • user_db
+     • ticket_db
+     • assignment_db
+     • reporting_db
+
+❌ FAILURE:
+   • Red X icon or error message
+   • See troubleshooting below
+
+═══════════════════════════════════════════════════════════════
+  COMMON MISTAKES TO AVOID
+═══════════════════════════════════════════════════════════════
+
+❌ Port 5432 → Should be 5433
+❌ Password "password" → Should be 1234
+❌ Host "postgres" → Should be localhost
+❌ Maintenance DB empty → Should be postgres
+❌ SSL mode "Require" → Use "Prefer" or "Disable"
+
+═══════════════════════════════════════════════════════════════
+  CONNECTION DETAILS SUMMARY
+═══════════════════════════════════════════════════════════════
+
+Host:          localhost
+Port:          5433          ⚠️ CRITICAL: NOT 5432!
+Database:      postgres      (for maintenance)
+Username:       postgres
+Password:       1234
+SSL Mode:       Prefer
+
+═══════════════════════════════════════════════════════════════
+  TEST YOUR CONNECTION
+═══════════════════════════════════════════════════════════════
+
+Once connected:
+1. Expand "Docker PostgreSQL" → "Databases"
+2. Right-click on "user_db"
+3. Select "Query Tool"
+4. Run: SELECT current_database();
+5. Should return: user_db
+
+═══════════════════════════════════════════════════════════════
+

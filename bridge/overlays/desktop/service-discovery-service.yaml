@@ -1,0 +1,11 @@
+#! service-discovery-service.yaml
+# Generated code, do not edit
+apiVersion: v1
+kind: Service
+metadata:
+    name: service-discovery-published
+    namespace: ticket-backend
+spec:
+    type: LoadBalancer
+
+# check if there is at least one published port

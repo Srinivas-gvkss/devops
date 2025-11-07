@@ -1,0 +1,21 @@
+#! assignment-service-service.yaml
+# Generated code, do not edit
+apiVersion: v1
+kind: Service
+metadata:
+    name: assignment-service-published
+    namespace: ticket-backend
+    labels:
+        com.docker.compose.project: ticket-backend
+        com.docker.compose.service: assignment-service
+spec:
+    selector:
+        com.docker.compose.project: ticket-backend
+        com.docker.compose.service: assignment-service
+    ports:
+        - name: assignment-8086
+          port: 8086
+          protocol: TCP
+          targetPort: assignment-8086
+
+# check if there is at least one published port

@@ -1,0 +1,17 @@
+#! kustomization.yaml
+# Generated code, do not edit
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+    - ../../base
+patches:
+    - path: api-gateway-service.yaml
+    - path: assignment-service-service.yaml
+    - path: notification-service-service.yaml
+    - path: postgres-C:\Users\HP\OneDrive\Desktop\ticket-backend\init-databases.sql-persistentVolumeClaim.yaml
+    - path: postgres-pgdata-persistentVolumeClaim.yaml
+    - path: postgres-service.yaml
+    - path: reporting-service-service.yaml
+    - path: service-discovery-service.yaml
+    - path: ticket-service-service.yaml
+    - path: user-service-service.yaml

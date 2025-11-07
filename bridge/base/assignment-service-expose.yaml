@@ -1,0 +1,18 @@
+#! assignment-service-expose.yaml
+# Generated code, do not edit
+apiVersion: v1
+kind: Service
+metadata:
+    name: assignment-service
+    namespace: ticket-backend
+    labels:
+        com.docker.compose.project: ticket-backend
+        com.docker.compose.service: assignment-service
+spec:
+    selector:
+        com.docker.compose.project: ticket-backend
+        com.docker.compose.service: assignment-service
+    ports:
+        - name: assignment-8086
+          port: 8086
+          targetPort: assignment-8086

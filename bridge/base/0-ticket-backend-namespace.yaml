@@ -1,0 +1,8 @@
+#! 0-ticket-backend-namespace.yaml
+# Generated code, do not edit
+apiVersion: v1
+kind: Namespace
+metadata:
+    name: ticket-backend
+    labels:
+        com.docker.compose.project: ticket-backend

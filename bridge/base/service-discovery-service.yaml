@@ -1,0 +1,21 @@
+#! service-discovery-service.yaml
+# Generated code, do not edit
+apiVersion: v1
+kind: Service
+metadata:
+    name: service-discovery-published
+    namespace: ticket-backend
+    labels:
+        com.docker.compose.project: ticket-backend
+        com.docker.compose.service: service-discovery
+spec:
+    selector:
+        com.docker.compose.project: ticket-backend
+        com.docker.compose.service: service-discovery
+    ports:
+        - name: service-di-8761
+          port: 8761
+          protocol: TCP
+          targetPort: service-di-8761
+
+# check if there is at least one published port

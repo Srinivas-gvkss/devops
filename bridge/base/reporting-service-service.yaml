@@ -1,0 +1,21 @@
+#! reporting-service-service.yaml
+# Generated code, do not edit
+apiVersion: v1
+kind: Service
+metadata:
+    name: reporting-service-published
+    namespace: ticket-backend
+    labels:
+        com.docker.compose.project: ticket-backend
+        com.docker.compose.service: reporting-service
+spec:
+    selector:
+        com.docker.compose.project: ticket-backend
+        com.docker.compose.service: reporting-service
+    ports:
+        - name: reporting--8085
+          port: 8085
+          protocol: TCP
+          targetPort: reporting--8085
+
+# check if there is at least one published port

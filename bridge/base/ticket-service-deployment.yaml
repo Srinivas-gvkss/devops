@@ -1,0 +1,52 @@
+#! ticket-service-deployment.yaml
+# Generated code, do not edit
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+    name: ticket-service
+    namespace: ticket-backend
+    labels:
+        com.docker.compose.project: ticket-backend
+        com.docker.compose.service: ticket-service
+spec:
+    replicas: 1
+    selector:
+        matchLabels:
+            com.docker.compose.project: ticket-backend
+            com.docker.compose.service: ticket-service
+    strategy:
+        type: Recreate
+    template:
+        metadata:
+            labels:
+                com.docker.compose.project: ticket-backend
+                com.docker.compose.service: ticket-service
+                com.docker.compose.network.ticketing-network: "true"
+        spec:
+            restartPolicy: unless-stopped
+            containers:
+                - name: ticket-service
+                  image: ticket-backend-ticket-service
+                  imagePullPolicy: IfNotPresent
+                  env:
+                    - name: EUREKA_CLIENT_SERVICEURL_DEFAULTZONE
+                      value: "http://service-discovery:8761/eureka/"
+                    - name: SPRING_DATASOURCE_PASSWORD
+                      value: "1234"
+                    - name: SPRING_DATASOURCE_URL
+                      value: "jdbc:postgresql://postgres:5432/ticket_db"
+                    - name: SPRING_DATASOURCE_USERNAME
+                      value: "postgres"
+                  livenessProbe:
+                    exec:
+                        command:
+                            - /bin/sh
+                            - -c
+                            - curl -f http://localhost:8083/actuator/health || exit 1
+                    periodSeconds: 30
+                    initialDelaySeconds: 60
+                    timeoutSeconds: 10
+                    failureThreshold: 3
+                  ports:
+                    - name: ticket-ser-8083
+                      containerPort: 8083

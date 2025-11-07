@@ -1,0 +1,18 @@
+#! ticket-service-expose.yaml
+# Generated code, do not edit
+apiVersion: v1
+kind: Service
+metadata:
+    name: ticket-service
+    namespace: ticket-backend
+    labels:
+        com.docker.compose.project: ticket-backend
+        com.docker.compose.service: ticket-service
+spec:
+    selector:
+        com.docker.compose.project: ticket-backend
+        com.docker.compose.service: ticket-service
+    ports:
+        - name: ticket-ser-8083
+          port: 8083
+          targetPort: ticket-ser-8083

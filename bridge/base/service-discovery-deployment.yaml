@@ -1,0 +1,43 @@
+#! service-discovery-deployment.yaml
+# Generated code, do not edit
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+    name: service-discovery
+    namespace: ticket-backend
+    labels:
+        com.docker.compose.project: ticket-backend
+        com.docker.compose.service: service-discovery
+spec:
+    replicas: 1
+    selector:
+        matchLabels:
+            com.docker.compose.project: ticket-backend
+            com.docker.compose.service: service-discovery
+    strategy:
+        type: Recreate
+    template:
+        metadata:
+            labels:
+                com.docker.compose.project: ticket-backend
+                com.docker.compose.service: service-discovery
+                com.docker.compose.network.ticketing-network: "true"
+        spec:
+            restartPolicy: unless-stopped
+            containers:
+                - name: service-discovery
+                  image: ticket-backend-service-discovery
+                  imagePullPolicy: IfNotPresent
+                  livenessProbe:
+                    exec:
+                        command:
+                            - /bin/sh
+                            - -c
+                            - curl -f http://localhost:8761/ || exit 1
+                    periodSeconds: 30
+                    initialDelaySeconds: 90
+                    timeoutSeconds: 10
+                    failureThreshold: 3
+                  ports:
+                    - name: service-di-8761
+                      containerPort: 8761

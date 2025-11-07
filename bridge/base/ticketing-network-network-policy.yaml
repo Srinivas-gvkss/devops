@@ -1,0 +1,24 @@
+#! ticketing-network-network-policy.yaml
+# Generated code, do not edit
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+    name: ticketing-network-network-policy
+    namespace: ticket-backend
+spec:
+    podSelector:
+        matchLabels:
+            com.docker.compose.network.ticketing-network: "true"
+    policyTypes:
+        - Ingress
+        - Egress
+    ingress:
+        - from:
+            - podSelector:
+                matchLabels:
+                    com.docker.compose.network.ticketing-network: "true"
+    egress:
+        - to:
+            - podSelector:
+                matchLabels:
+                    com.docker.compose.network.ticketing-network: "true"

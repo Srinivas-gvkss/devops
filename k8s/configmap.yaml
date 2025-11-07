@@ -1,0 +1,36 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ticket-backend-config
+  namespace: ticket-backend
+data:
+  # Database Configuration
+  POSTGRES_HOST: "postgres"
+  POSTGRES_PORT: "5432"
+  POSTGRES_USER: "postgres"
+  
+  # Database Names
+  USER_DB: "user_db"
+  TICKET_DB: "ticket_db"
+  ASSIGNMENT_DB: "assignment_db"
+  REPORTING_DB: "reporting_db"
+  
+  # Eureka Configuration
+  EUREKA_URL: "http://service-discovery:8761/eureka/"
+  EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: "http://service-discovery:8761/eureka/"
+  
+  # Service Ports
+  SERVICE_DISCOVERY_PORT: "8761"
+  API_GATEWAY_PORT: "8082"
+  USER_SERVICE_PORT: "8080"
+  TICKET_SERVICE_PORT: "8083"
+  ASSIGNMENT_SERVICE_PORT: "8086"
+  NOTIFICATION_SERVICE_PORT: "8084"
+  REPORTING_SERVICE_PORT: "8085"
+  
+  # Spring Profiles
+  SPRING_PROFILES_ACTIVE: "kubernetes"
+  
+  # Actuator Configuration
+  MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE: "health,info,metrics"
+

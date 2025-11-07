@@ -1,0 +1,18 @@
+#! postgres-C:\Users\HP\OneDrive\Desktop\ticket-backend\init-databases.sql-persistentVolumeClaim.yaml
+# Generated code, do not edit
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+    name: postgres-c--users-hp-onedrive-desktop-ticket-backend-init-databases-sql
+    namespace: ticket-backend
+    labels:
+        com.docker.compose.service: postgres
+        com.docker.compose.volume: C:\Users\HP\OneDrive\Desktop\ticket-backend\init-databases.sql
+spec:
+    accessModes:
+        # TODO would need to check which services use this volume
+        - ReadWriteOnce
+    volumeMode: Filesystem
+    resources:
+        requests:
+            storage: 100Mi

@@ -1,0 +1,33 @@
+#! kustomization.yaml
+# Generated code, do not edit
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+    - 0-ticket-backend-namespace.yaml
+    - api-gateway-deployment.yaml
+    - api-gateway-expose.yaml
+    - api-gateway-service.yaml
+    - assignment-service-deployment.yaml
+    - assignment-service-expose.yaml
+    - assignment-service-service.yaml
+    - notification-service-deployment.yaml
+    - notification-service-expose.yaml
+    - notification-service-service.yaml
+    - postgres-C:\Users\HP\OneDrive\Desktop\ticket-backend\init-databases.sql-persistentVolumeClaim.yaml
+    - postgres-deployment.yaml
+    - postgres-expose.yaml
+    - postgres-pgdata-persistentVolumeClaim.yaml
+    - postgres-service.yaml
+    - reporting-service-deployment.yaml
+    - reporting-service-expose.yaml
+    - reporting-service-service.yaml
+    - service-discovery-deployment.yaml
+    - service-discovery-expose.yaml
+    - service-discovery-service.yaml
+    - ticket-service-deployment.yaml
+    - ticket-service-expose.yaml
+    - ticket-service-service.yaml
+    - ticketing-network-network-policy.yaml
+    - user-service-deployment.yaml
+    - user-service-expose.yaml
+    - user-service-service.yaml

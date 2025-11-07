@@ -1,0 +1,21 @@
+#! ticket-service-service.yaml
+# Generated code, do not edit
+apiVersion: v1
+kind: Service
+metadata:
+    name: ticket-service-published
+    namespace: ticket-backend
+    labels:
+        com.docker.compose.project: ticket-backend
+        com.docker.compose.service: ticket-service
+spec:
+    selector:
+        com.docker.compose.project: ticket-backend
+        com.docker.compose.service: ticket-service
+    ports:
+        - name: ticket-ser-8083
+          port: 8083
+          protocol: TCP
+          targetPort: ticket-ser-8083
+
+# check if there is at least one published port

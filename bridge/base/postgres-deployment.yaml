@@ -1,0 +1,59 @@
+#! postgres-deployment.yaml
+# Generated code, do not edit
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+    name: postgres
+    namespace: ticket-backend
+    labels:
+        com.docker.compose.project: ticket-backend
+        com.docker.compose.service: postgres
+spec:
+    replicas: 1
+    selector:
+        matchLabels:
+            com.docker.compose.project: ticket-backend
+            com.docker.compose.service: postgres
+    strategy:
+        type: Recreate
+    template:
+        metadata:
+            labels:
+                com.docker.compose.project: ticket-backend
+                com.docker.compose.service: postgres
+                com.docker.compose.network.ticketing-network: "true"
+        spec:
+            restartPolicy: unless-stopped
+            containers:
+                - name: postgres-db
+                  image: postgres:15
+                  imagePullPolicy: IfNotPresent
+                  env:
+                    - name: POSTGRES_PASSWORD
+                      value: "1234"
+                    - name: POSTGRES_USER
+                      value: "postgres"
+                  livenessProbe:
+                    exec:
+                        command:
+                            - /bin/sh
+                            - -c
+                            - pg_isready -U postgres
+                    periodSeconds: 10
+                    timeoutSeconds: 5
+                    failureThreshold: 5
+                  ports:
+                    - name: postgres-5432
+                      containerPort: 5432
+                  volumeMounts:
+                    - name: var-lib-postgresql-data
+                      mountPath: /var/lib/postgresql/data
+                    - name: docker-entrypoint-initdb-d-init-databases-sql
+                      mountPath: /docker-entrypoint-initdb.d/init-databases.sql
+            volumes:
+                - name: var-lib-postgresql-data
+                  persistentVolumeClaim:
+                    claimName: postgres-pgdata
+                - name: docker-entrypoint-initdb-d-init-databases-sql
+                  hostPath:
+                    path: C:\Users\HP\OneDrive\Desktop\ticket-backend\init-databases.sql

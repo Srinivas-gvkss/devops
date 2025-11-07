@@ -1,0 +1,9 @@
+#! postgres-C:\Users\HP\OneDrive\Desktop\ticket-backend\init-databases.sql-persistentVolumeClaim.yaml
+# Generated code, do not edit
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+    name: postgres-c--users-hp-onedrive-desktop-ticket-backend-init-databases-sql
+    namespace: ticket-backend
+spec:
+    storageClassName: "hostpath" # see docker/desktop-storage-provisioner

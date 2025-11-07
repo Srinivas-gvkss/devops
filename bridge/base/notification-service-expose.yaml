@@ -1,0 +1,18 @@
+#! notification-service-expose.yaml
+# Generated code, do not edit
+apiVersion: v1
+kind: Service
+metadata:
+    name: notification-service
+    namespace: ticket-backend
+    labels:
+        com.docker.compose.project: ticket-backend
+        com.docker.compose.service: notification-service
+spec:
+    selector:
+        com.docker.compose.project: ticket-backend
+        com.docker.compose.service: notification-service
+    ports:
+        - name: notificati-8084
+          port: 8084
+          targetPort: notificati-8084
